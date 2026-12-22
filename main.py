@@ -1,7 +1,11 @@
 from hr_assistant.pipeline import build_hr_assistant, ask
+from hr_assistant.logger import get_logger
+
+logger = get_logger(__name__)
 
 
 def main():
+    logger.info("===CLI run started")
     print("building the HR policy assistant")
     agent = build_hr_assistant()
     print("assistant ready \n")
@@ -20,6 +24,8 @@ def main():
         print("ANSWER: ", answer)
         print("=" * 60)
         print()
+
+    logger.info("=== CLI run finished ===")
 
 if __name__ == "__main__":
     main()

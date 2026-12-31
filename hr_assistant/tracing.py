@@ -10,3 +10,20 @@ This module doesn't turn tracing on - the env vars already do that. All
 it does is log, once per run, whether tracing is active, so it's obvious
 from the logs (see logger.py) whether this run was traced.
 """
+
+from hr_assistant import config
+from hr_assistant.logger import get_logger
+
+logger = get_logger(__name__)
+
+
+def check_langsmith_tracing() -> None:
+    """Log whether LangSmith tracing is enabled for this run."""
+    tracing_on = config.LANGSMITH_TRACING.lower() == "true"
+
+    if tracing_on and config.LANGSMITH_API_KEY:
+        logger.info(
+            "LangSmith tracing ENABLED - project traces"
+        )
+    else:
+        logger.info("LangSmith tracing is OFF (set LANGSMITH_TRACING=true in .env to enable)")
